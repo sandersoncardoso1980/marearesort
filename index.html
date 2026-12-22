@@ -91,7 +91,7 @@ header.scrolled .btn-glass{background:var(--deep);border-color:var(--deep);color
 /* ---------- FILM HERO ---------- */
 #film{position:relative;height:380vh;background:#0a7d94}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a7d94}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transform:translateZ(0);will-change:transform;backface-visibility:hidden}
 .stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
 .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,36,44,.34) 0%,transparent 26%,transparent 46%,rgba(5,36,44,.68) 100%),linear-gradient(100deg,rgba(5,36,44,.38) 0%,transparent 55%)}
 .band{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(84px,13svh,130px);color:var(--cream);opacity:0;pointer-events:none;will-change:opacity,transform}
@@ -263,6 +263,11 @@ footer > div:not(.bg-veil){position:relative;z-index:2}
   .band-final p{max-width:32ch}
   .f-row{grid-template-columns:1fr}
   .wa-float{right:16px;width:56px;height:56px}
+  /* sem blur sobre o filme no mobile: backdrop-filter força repaint caro a cada quadro do scrub */
+  header.scrolled,.btn-glass,.stats,.ritual{backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.scrolled{background:rgba(246,239,227,.96)}
+  .btn-glass{background:rgba(7,48,58,.55)}
+  .stats{background:rgba(5,36,44,.72)}
 }
 @media (max-width:400px){
   .lang-btn{padding:8px 11px}
@@ -758,12 +763,14 @@ document.addEventListener("keydown", function(e){
 
 /* ---------- FILM ENGINE ---------- */
 var TOTAL = 96;
-var film = document.getElementById("film"), canvas = document.getElementById("filmCanvas"), ctx = canvas.getContext("2d");
+var film = document.getElementById("film"), canvas = document.getElementById("filmCanvas"), ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
 var bands = Array.prototype.slice.call(document.querySelectorAll(".band"));
 var filmBar = document.getElementById("filmBar"), scrollCue = document.getElementById("scrollCue");
 var header = document.getElementById("header"), waFloat = document.getElementById("waFloat");
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var sprites = [], target = 0, current = 0, raf = null, loadedCount = 0;
+var lastFrame = -1, lastTs = 0, scrollQueued = false;
+var filmTop = 0, filmDenom = 1, chapterGeom = [];
 /* filme em 4 sprite sheets 5x5 (quadros 1024x576): sprite-1 = 1-25,
    sprite-2 = 26-50, sprite-3 = 51-75, sprite-4 = 76-96 (células 22-25 vazias) */
 var COLS = 5, PER = 25, SPRITES = 4, FW = 1024, FH = 576;
@@ -799,22 +806,30 @@ function drawFrame(i, p){
   /* recuo de 1px na fonte evita sangrar a célula vizinha ao escalar */
   ctx.drawImage(img, sx + 1, sy + 1, FW - 2, FH - 2, r[0], r[1], r[2], r[3]);
 }
-function draw(snap){
+function draw(snap, ts){
   if(!canvas.width) return;
-  if(snap) current = target; else current += (target - current) * 0.085;
-  var p = current / (TOTAL - 1);
-  var i = Math.min(TOTAL - 2, Math.floor(current)), f = current - i;
-  var a = nearestLoaded(i), b = nearestLoaded(i + 1);
-  if(a >= 0){
-    ctx.globalAlpha = 1;
-    drawFrame(a, p);
-    if(b >= 0 && b !== a && f > 0.01){
-      ctx.globalAlpha = f;
-      drawFrame(b, p);
-      ctx.globalAlpha = 1;
-    }
+  if(snap || reduced){ current = target; lastTs = 0; }
+  else {
+    /* lerp independente de fps: tau ~110ms (antes 0.085/quadro variava com a taxa
+       da tela e atrasava ~190ms a 60Hz, gerando o catch-up trêmulo) */
+    var dt = lastTs ? Math.min(50, Math.max(1, (ts || performance.now()) - lastTs)) : 16.7;
+    lastTs = ts || performance.now();
+    current += (target - current) * (1 - Math.exp(-dt / 110));
+    if(Math.abs(target - current) < 0.01) current = target;
   }
-  raf = Math.abs(target - current) > 0.002 ? requestAnimationFrame(function(){ draw(false); }) : null;
+  /* um quadro por vez, sem crossfade: o blend de dois drawImage tela-cheia a partir
+     de sprites 5120x2880 era a maior fonte de jank/fantasma. Redesenha só quando o
+     quadro exibido muda; foco quantizado pelo quadro (sem deriva subpixel). */
+  var i = Math.min(TOTAL - 1, Math.max(0, Math.round(current)));
+  var a = nearestLoaded(i);
+  if(a >= 0 && (snap || a !== lastFrame)){
+    ctx.globalAlpha = 1;
+    drawFrame(a, a / (TOTAL - 1));
+    lastFrame = a;
+  }
+  raf = Math.abs(target - current) > 0.001
+    ? requestAnimationFrame(function(t){ draw(false, t); })
+    : (lastTs = 0, null);
 }
 function bandOpacity(p, a, b, c, d){
   if(p < a || p > d) return 0;
@@ -822,32 +837,57 @@ function bandOpacity(p, a, b, c, d){
   if(p > c) return 1 - (p - c) / (d - c);
   return 1;
 }
-function onScroll(){
-  var r = film.getBoundingClientRect();
-  var denom = Math.max(1, r.height - window.innerHeight);
-  var p = Math.min(1, Math.max(0, -r.top / denom));
-  target = reduced ? TOTAL - 1 : p * (TOTAL - 1);
-  if(raf === null) raf = requestAnimationFrame(function(){ draw(false); });
-  var ops = reduced ? [0, 0, 1] : [
-    bandOpacity(p, -0.05, 0.02, 0.22, 0.33),
-    bandOpacity(p, 0.38, 0.47, 0.60, 0.69),
-    bandOpacity(p, 0.74, 0.84, 1.01, 1.02)
-  ];
-  bands.forEach(function(band, i){
-    band.style.opacity = ops[i].toFixed(3);
-    band.style.display = ops[i] > 0.02 ? "" : "none";
-    band.style.transform = "translateY(" + ((1 - ops[i]) * 26).toFixed(1) + "px)";
-    band.classList.toggle("live", ops[i] > 0.6);
+var lastOps = [-1, -1, -1], lastBar = -1, lastScrolled = null;
+function measure(){
+  filmTop = film.offsetTop;
+  filmDenom = Math.max(1, film.offsetHeight - window.innerHeight);
+  chapterGeom = chapters.map(function(bg){
+    var el = bg.parentElement, top = 0;
+    while(el){ top += el.offsetTop; el = el.offsetParent; }
+    return { top: top, height: bg.parentElement.offsetHeight };
   });
-  filmBar.style.height = (p * 100).toFixed(1) + "%";
-  scrollCue.style.opacity = p > 0.04 ? "0" : "1";
-  header.classList.toggle("scrolled", window.scrollY > window.innerHeight * 0.92 && r.bottom < window.innerHeight * 1.4);
-  parallax();
+}
+function onScroll(){
+  if(scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(function(){
+    scrollQueued = false;
+    var y = window.scrollY;
+    var p = Math.min(1, Math.max(0, (y - filmTop) / filmDenom));
+    target = reduced ? TOTAL - 1 : p * (TOTAL - 1);
+    if(raf === null) raf = requestAnimationFrame(function(t){ draw(false, t); });
+    var ops = reduced ? [0, 0, 1] : [
+      bandOpacity(p, -0.05, 0.02, 0.22, 0.33),
+      bandOpacity(p, 0.38, 0.47, 0.60, 0.69),
+      bandOpacity(p, 0.74, 0.84, 1.01, 1.02)
+    ];
+    bands.forEach(function(band, i){
+      if(Math.abs(ops[i] - lastOps[i]) < 0.002) return;
+      lastOps[i] = ops[i];
+      band.style.opacity = ops[i].toFixed(3);
+      band.style.display = ops[i] > 0.02 ? "" : "none";
+      band.style.transform = "translateY(" + ((1 - ops[i]) * 26).toFixed(1) + "px)";
+      band.classList.toggle("live", ops[i] > 0.6);
+    });
+    var bar = Math.round(p * 200) / 2;
+    if(bar !== lastBar){ lastBar = bar; filmBar.style.height = bar + "%"; scrollCue.style.opacity = p > 0.04 ? "0" : "1"; }
+    var scrolled = y > Math.max(window.innerHeight * 0.92, filmTop + filmDenom - window.innerHeight * 0.4);
+    if(scrolled !== lastScrolled){ lastScrolled = scrolled; header.classList.toggle("scrolled", scrolled); }
+    parallax(y);
+  });
 }
 function resize(){
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-  canvas.width = Math.round(canvas.clientWidth * dpr);
-  canvas.height = Math.round(canvas.clientHeight * dpr);
+  /* teto de pixels: DPR até 1.25 e ~1,1 Mpx — canvas gigante = raster caro por quadro */
+  var cw = canvas.clientWidth, ch = canvas.clientHeight;
+  if(!cw || !ch) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.25, Math.sqrt(1100000 / (cw * ch)));
+  var w = Math.round(cw * dpr), h = Math.round(ch * dpr);
+  if(w !== canvas.width || h !== canvas.height){
+    canvas.width = w; canvas.height = h;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "medium";
+    lastFrame = -1;
+  }
+  measure();
   draw(true);
 }
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -856,12 +896,13 @@ document.addEventListener("visibilitychange", function(){ if(!document.hidden) d
 
 /* parallax suave dos capítulos panorâmicos */
 var chapters = Array.prototype.slice.call(document.querySelectorAll("[data-parallax] .bg"));
-function parallax(){
-  if(reduced) return;
-  chapters.forEach(function(bg){
-    var r = bg.parentElement.getBoundingClientRect();
-    if(r.bottom < 0 || r.top > window.innerHeight) return;
-    var prog = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+function parallax(y){
+  if(reduced || y < filmTop + filmDenom) return; /* capítulos ainda fora de cena */
+  chapters.forEach(function(bg, i){
+    var g = chapterGeom[i]; if(!g) return;
+    var top = g.top - y;
+    if(top + g.height < 0 || top > window.innerHeight) return;
+    var prog = (window.innerHeight - top) / (window.innerHeight + g.height);
     bg.style.transform = "translateY(" + ((prog - 0.5) * 7).toFixed(2) + "%)";
   });
 }
@@ -883,14 +924,22 @@ function finishSplash(){
 setTimeout(finishSplash, 7000); /* failsafe: nunca trava */
 sprites = Array.from({ length: SPRITES }, function(_, s){
   var img = new Image();
-  img.onload = img.onerror = function(){
+  img.decoding = "async";
+  var counted = false;
+  function done(){
+    if(counted) return; counted = true;
     loadedCount++;
     var pct = Math.round(loadedCount / SPRITES * 100);
     splashPct.textContent = pct + "%";
     splashBar.style.strokeDashoffset = String(440 * (1 - loadedCount / SPRITES));
     if(loadedCount === SPRITES) finishSplash();
     else if(loadedCount === 1){ resize(); }
+  }
+  /* decode prévio: o sprite 5120x2880 já entra decodificado, sem hitch no 1º uso de cada folha */
+  img.onload = function(){
+    if(img.decode) img.decode().then(done, done); else done();
   };
+  img.onerror = done;
   img.src = spriteSrc(s);
   return img;
 });
