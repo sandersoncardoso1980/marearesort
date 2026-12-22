@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marearesort.alquimia-digital.workers.dev/sitemap.xml
