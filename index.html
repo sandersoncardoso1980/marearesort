@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARÉA — Resort &amp; Spa · Demonstração</title>
+<meta name="description" content="Maréa Resort & Spa — landing page premium de demonstração fictícia, com filme controlado pela rolagem. O tempo, na temperatura da água.">
+<meta property="og:title" content="MARÉA — Resort & Spa">
+<meta property="og:description" content="O tempo, na temperatura da água. Demonstração fictícia de landing page premium.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-v1.jpg">
+<link rel="icon" href="favicon.ico" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --deep:#07303a; --deep2:#0a414e; --teal:#0b5563; --aqua:#17b6c9; --aqua-soft:#8fdce6;
+  --sand:#f6efe3; --sand2:#eee2cd; --ink:#12333a; --ink-soft:#47636a; --gold:#b98d4f;
+  --cream:#fffaf0; --line:rgba(18,51,58,.16); --line-light:rgba(255,250,240,.22);
+  --ease:cubic-bezier(.22,.8,.2,1); --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--deep);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body.loading{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:4px}
+::selection{background:var(--aqua);color:#fff}
+
+/* ---------- SPLASH ---------- */
+#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 90% at 50% 10%,#0d4a59 0%,var(--deep) 58%,#05242c 100%);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .9s var(--ease),visibility .9s}
+#splash.done{opacity:0;visibility:hidden;pointer-events:none}
+.splash-ring{position:relative;width:150px;height:150px}
+.splash-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.splash-ring .track{fill:none;stroke:rgba(255,250,240,.14);stroke-width:1.5}
+.splash-ring .bar{fill:none;stroke:var(--aqua);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset .3s linear}
+.splash-sun{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.splash-sun .dot{width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.splash-sun .wave{width:52px;height:12px;border-bottom:2px solid var(--aqua-soft);border-radius:50%}
+#splash .brand{font-family:var(--serif);font-size:clamp(2.6rem,9vw,4rem);letter-spacing:.34em;text-indent:.34em;font-weight:500;line-height:1}
+#splash .sub{font-size:11px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:var(--aqua-soft)}
+#splash .pct{font-size:13px;font-weight:600;letter-spacing:.18em;color:rgba(255,250,240,.75);font-variant-numeric:tabular-nums}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);color:var(--cream);transition:background .5s,color .5s,box-shadow .5s,padding .5s}
+header.scrolled{background:rgba(246,239,227,.88);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:var(--ink);box-shadow:0 1px 0 var(--line);padding-top:10px;padding-bottom:10px}
+.logo{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.3em;line-height:1;display:flex;flex-direction:column;gap:3px;min-height:44px;justify-content:center}
+.logo small{font-family:var(--sans);font-size:8.5px;font-weight:700;letter-spacing:.44em;text-transform:uppercase;opacity:.75}
+nav.main{display:flex;gap:34px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+nav.main a{padding:12px 2px;position:relative}
+nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:currentColor;transition:right .4s var(--ease)}
+nav.main a:hover::after{right:0}
+.head-actions{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 28px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:transform .35s var(--ease),background .35s,color .35s,border-color .35s}
+.btn:active{transform:scale(.97)}
+.btn-glass{background:rgba(7,48,58,.28);border:1px solid rgba(255,250,240,.45);color:var(--cream);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-glass:hover{background:rgba(7,48,58,.45)}
+header.scrolled .btn-glass{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+.btn-solid{background:var(--deep);color:var(--cream)}
+.btn-solid:hover{background:var(--teal)}
+.btn-aqua{background:var(--aqua);color:#04262e}
+.btn-aqua:hover{background:var(--aqua-soft)}
+
+/* language selector */
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid currentColor;font-size:12px;font-weight:700;letter-spacing:.12em;transition:background .3s}
+.lang-btn svg{width:18px;height:18px;flex:none}
+.lang-btn .chev{width:10px;height:10px;transition:transform .35s var(--ease)}
+.lang.open .chev{transform:rotate(180deg)}
+.lang-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;min-width:190px;background:rgba(255,250,240,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 24px 60px rgba(7,48,58,.28);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:.35s var(--ease)}
+.lang.open .lang-menu{display:block;opacity:1;visibility:visible;transform:none;animation:menuIn .35s var(--ease)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:600;text-align:left}
+.lang-menu button:hover{background:rgba(23,182,201,.12)}
+.lang-menu button[aria-checked="true"]{background:rgba(23,182,201,.16);color:var(--teal)}
+.lang-menu .code{font-size:11px;letter-spacing:.14em;opacity:.55;font-weight:700}
+
+/* ---------- FILM HERO ---------- */
+#film{position:relative;height:380vh;background:#0a7d94}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a7d94}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,36,44,.34) 0%,transparent 26%,transparent 46%,rgba(5,36,44,.68) 100%),linear-gradient(100deg,rgba(5,36,44,.38) 0%,transparent 55%)}
+.band{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(84px,13svh,130px);color:var(--cream);opacity:0;pointer-events:none;will-change:opacity,transform}
+.band .eyebrow{text-shadow:0 1px 14px rgba(5,36,44,.65);font-size:11px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:var(--aqua-soft);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.band .eyebrow::before{content:"";width:44px;height:1px;background:var(--aqua-soft)}
+.band h1,.band h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.9rem,8.5vw,7.2rem);line-height:.98;letter-spacing:-.01em;max-width:11ch;text-shadow:0 2px 40px rgba(5,36,44,.35)}
+.band h1 em,.band h2 em{font-style:italic;color:#d9f4f8}
+.band p{text-shadow:0 1px 18px rgba(5,36,44,.55);margin-top:20px;font-size:clamp(15px,1.6vw,18px);line-height:1.65;max-width:46ch;color:rgba(255,250,240,.92)}
+.band-final{text-align:center;left:0;right:0;padding:0 var(--pad)}
+.band-final .wordmark{font-family:var(--serif);font-weight:500;font-size:clamp(4.2rem,17vw,15rem);letter-spacing:.16em;text-indent:.16em;line-height:.95;text-shadow:0 4px 60px rgba(5,36,44,.4)}
+.band-final p{margin:14px auto 30px;max-width:52ch}
+.band-final .btn{pointer-events:none}
+.band.live .btn{pointer-events:auto}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,250,240,.85);font-size:10px;font-weight:700;letter-spacing:.4em;text-indent:.4em;text-transform:uppercase;transition:opacity .5s}
+.scroll-cue .line{width:1px;height:44px;background:linear-gradient(180deg,transparent,var(--cream));position:relative;overflow:hidden}
+.scroll-cue .line::after{content:"";position:absolute;inset:0;background:var(--aqua);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}55%{transform:none}100%{transform:translateY(100%)}}
+.film-progress{position:absolute;right:calc(var(--pad) - 8px);top:50%;transform:translateY(-50%);width:2px;height:120px;background:rgba(255,250,240,.3);border-radius:2px;overflow:hidden}
+.film-progress i{display:block;width:100%;height:0;background:var(--cream)}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.wrap{padding:clamp(76px,10vw,132px) var(--pad);overflow:hidden}
+.section-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg-veil{position:absolute;inset:0;pointer-events:none}
+.label{font-size:11px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.label::before{content:"";width:44px;height:1px;background:var(--gold)}
+.label.light{color:var(--aqua-soft)}
+h2.title{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,6vw,5rem);line-height:1.02;max-width:16ch}
+h2.title em{font-style:italic;color:var(--teal)}
+.lead{margin-top:24px;font-size:clamp(16px,1.7vw,19px);line-height:1.7;color:var(--ink-soft);max-width:58ch}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.img-reveal{overflow:hidden;border-radius:22px;clip-path:inset(7% 4% 7% 4% round 22px);opacity:.35;transition:clip-path 1.25s var(--ease),opacity 1.25s var(--ease)}
+.img-reveal img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.6s var(--ease)}
+.img-reveal.in{clip-path:inset(0 0 0 0 round 22px);opacity:1}
+.img-reveal.in img{transform:scale(1)}
+/* intro: foto full-bleed sob véu, estatísticas em faixa de vidro colada à base */
+.intro{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--cream);overflow:hidden}
+.intro .bg-veil{background:linear-gradient(96deg,rgba(5,36,44,.88) 0%,rgba(5,36,44,.58) 48%,rgba(5,36,44,.10) 80%),linear-gradient(0deg,rgba(5,36,44,.78) 0%,transparent 48%)}
+.intro-copy{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,90px);align-items:end;padding:clamp(120px,16svh,180px) var(--pad) clamp(44px,7svh,72px)}
+.intro h2.title em{color:var(--aqua-soft)}
+.intro .lead{color:rgba(255,250,240,.92);text-shadow:0 1px 18px rgba(5,36,44,.5)}
+.stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(5,36,44,.46);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-top:1px solid var(--line-light)}
+.stat{padding:clamp(22px,3.4vw,38px) var(--pad)}
+.stat + .stat{border-left:1px solid var(--line-light)}
+.stat b{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;color:var(--cream);display:block}
+.stat span{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--aqua-soft);display:block;margin-top:10px}
+/* acomodações: cabeçalho sobre foto + painéis colados de tela cheia */
+.suites{background:var(--deep)}
+.suites-head{position:relative;overflow:hidden;min-height:64svh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(110px,15svh,160px) var(--pad) clamp(48px,8svh,80px);color:var(--cream)}
+.suites-head .bg-veil{background:linear-gradient(96deg,rgba(5,36,44,.90) 0%,rgba(5,36,44,.62) 52%,rgba(5,36,44,.22) 100%),linear-gradient(0deg,rgba(5,36,44,.72),transparent 55%)}
+.suites-head > div.reveal{position:relative;z-index:2}
+.suites-head h2.title em{color:var(--aqua-soft)}
+.suites-head .lead{color:rgba(255,250,240,.92)}
+.suite{display:grid;grid-template-columns:1.35fr .85fr;min-height:min(94svh,900px);background:var(--sand)}
+.suite.flip{grid-template-columns:.85fr 1.35fr}
+.suite.flip .suite-img{order:2}
+.suite-img{height:100%;min-height:520px}
+.suite-img.img-reveal{border-radius:0;clip-path:inset(6% 0 6% 0)}
+.suite-img.img-reveal.in{clip-path:inset(0 0 0 0)}
+.suite-copy{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(52px,6vw,96px) clamp(32px,5vw,80px);background:radial-gradient(120% 90% at 112% -12%,rgba(23,182,201,.22),transparent 55%),repeating-radial-gradient(circle at -12% 118%,transparent 0 34px,rgba(11,85,99,.08) 34px 35px,transparent 35px 72px),linear-gradient(160deg,#fbf3e2,var(--sand2))}
+.suite-copy::after{content:attr(data-num);position:absolute;right:-.08em;bottom:-.24em;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(11rem,20vw,19rem);line-height:1;color:rgba(11,85,99,.09);pointer-events:none}
+.suite-copy > *{position:relative;z-index:1}
+.suite.flip .suite-copy{color:var(--cream);background:radial-gradient(120% 90% at -12% -12%,rgba(23,182,201,.30),transparent 55%),repeating-radial-gradient(circle at 112% 118%,transparent 0 34px,rgba(143,220,230,.10) 34px 35px,transparent 35px 72px),linear-gradient(160deg,var(--deep2),#05242c)}
+.suite.flip .suite-copy::after{color:rgba(143,220,230,.10)}
+.suite .num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold)}
+.suite.flip .num{color:var(--aqua-soft)}
+.suite h3{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,4.2vw,3.7rem);line-height:1.05;margin:10px 0 16px}
+.suite p{color:var(--ink-soft);line-height:1.7;font-size:16.5px;max-width:44ch}
+.suite.flip p{color:rgba(255,250,240,.82)}
+.suite-meta{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.suite-meta span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--teal)}
+.suite.flip .suite-meta span{border-color:var(--line-light);color:var(--aqua-soft)}
+.suite-foot{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.price{font-size:13px;color:var(--ink-soft);line-height:1.4}
+.price b{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--deep);display:block}
+.suite.flip .price{color:rgba(255,250,240,.72)}
+.suite.flip .price b{color:var(--cream)}
+.suite.flip .btn-solid{background:var(--aqua);color:#04262e}
+.suite.flip .btn-solid:hover{background:var(--aqua-soft)}
+.demo-note{background:#05242c;color:rgba(255,250,240,.72);font-size:13px;padding:20px var(--pad)}
+.chapter{height:100svh;min-height:560px;overflow:hidden;color:var(--cream)}
+.chapter .bg{position:absolute;inset:-12% 0;will-change:transform}
+.chapter .bg img{width:100%;height:100%;object-fit:cover}
+.chapter .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,36,44,.18),transparent 40%,rgba(5,36,44,.62) 100%)}
+.chapter .content{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(48px,9svh,96px);display:flex;justify-content:space-between;align-items:flex-end;gap:36px}
+.chapter .idx{font-family:var(--serif);font-style:italic;font-size:clamp(3rem,7vw,6rem);line-height:1;color:rgba(255,250,240,.55)}
+.chapter h3{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6.5vw,5.6rem);line-height:1;max-width:13ch}
+.chapter p{margin-top:16px;max-width:48ch;line-height:1.65;color:rgba(255,250,240,.92);font-size:16px}
+.rituals{color:var(--cream);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.rituals .bg-veil{background:linear-gradient(100deg,rgba(5,36,44,.94) 0%,rgba(7,48,58,.86) 55%,rgba(7,48,58,.68) 100%)}
+.rituals > div:not(.bg-veil){position:relative;z-index:2}
+.ritual{background:rgba(255,250,240,.03);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rituals h2.title em{color:var(--aqua-soft)}
+.rituals .lead{color:rgba(255,250,240,.78)}
+.ritual-list{margin-top:clamp(48px,7vw,84px);border-top:1px solid var(--line-light)}
+.ritual{display:grid;grid-template-columns:150px 1fr 1.2fr;gap:28px;align-items:baseline;padding:30px 6px;border-bottom:1px solid var(--line-light);transition:background .4s,padding-left .4s var(--ease)}
+.ritual:hover{background:rgba(255,250,240,.045);padding-left:18px}
+.ritual time{font-family:var(--serif);font-size:30px;color:var(--aqua-soft);font-variant-numeric:tabular-nums}
+.ritual h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3vw,2.3rem)}
+.ritual p{color:rgba(255,250,240,.75);line-height:1.65;font-size:15.5px}
+.booking{color:var(--cream);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.booking .bg-veil{background:linear-gradient(96deg,rgba(5,36,44,.90) 0%,rgba(5,36,44,.66) 52%,rgba(5,36,44,.38) 100%),linear-gradient(0deg,rgba(5,36,44,.66),transparent 50%)}
+.booking-grid{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.booking h2.title em{color:var(--aqua-soft)}
+.booking .lead{color:rgba(255,250,240,.92)}
+form.book{background:rgba(255,250,240,.95);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);color:var(--ink);border:1px solid var(--line-light);border-radius:26px;padding:clamp(26px,4vw,44px);box-shadow:0 36px 90px rgba(3,24,30,.45)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:9px}
+.field input,.field select,.field textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px 16px;font:inherit;font-size:16px;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 4px rgba(23,182,201,.18)}
+.form-error{display:none;background:#fdf0ec;border:1px solid #eec3b4;color:#8a3b22;border-radius:14px;padding:14px 18px;font-size:14.5px;line-height:1.5;margin-bottom:18px}
+.form-error.show{display:block}
+form.book .btn{width:100%;min-height:56px;font-size:13px}
+.book-note{margin-top:16px;font-size:13px;line-height:1.6;color:var(--ink-soft);text-align:center}
+.contact-line{margin-top:34px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:rgba(255,250,240,.85)}
+.contact-line b{color:var(--aqua-soft)}
+footer{position:relative;overflow:hidden;background:#05242c;color:rgba(255,250,240,.82);padding:clamp(72px,10vw,120px) var(--pad) calc(44px + env(safe-area-inset-bottom,0px))}
+footer .bg-veil{background:linear-gradient(180deg,rgba(5,36,44,.88),rgba(5,36,44,.94))}
+footer > div:not(.bg-veil){position:relative;z-index:2}
+.foot-brand{font-family:var(--serif);font-size:clamp(3rem,10vw,7.5rem);letter-spacing:.18em;line-height:1;color:var(--cream)}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-top:44px;border-top:1px solid var(--line-light);padding-top:36px;font-size:14px;line-height:1.75}
+.foot-grid .col{max-width:52ch}
+.foot-grid h4{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--aqua-soft);margin-bottom:14px}
+.foot-grid a{text-decoration:underline;text-underline-offset:4px;padding:6px 0;display:inline-block}
+.wa-float{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:110;width:60px;height:60px;border-radius:50%;background:#1faa55;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(7,48,58,.35);opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:.55s var(--ease)}
+.wa-float.show{opacity:1;visibility:visible;transform:none}
+.wa-float:hover{transform:translateY(-3px)}
+.wa-float svg{width:29px;height:29px;fill:currentColor}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(31,170,85,.55);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(1.45);opacity:0}}
+@media (max-width:860px){
+  nav.main{display:none}
+  .intro-copy,.booking-grid{grid-template-columns:1fr}
+  .intro{min-height:96svh}
+  .intro .bg-veil{background:linear-gradient(180deg,rgba(5,36,44,.34) 0%,rgba(5,36,44,.58) 44%,rgba(5,36,44,.90) 100%)}
+  .intro-copy{gap:20px;padding:110px 20px 36px}
+  .stat{padding:20px 14px}
+  .stat:first-child{padding-left:20px}
+  .stat b{font-size:2.15rem}
+  .stat span{font-size:9.5px;letter-spacing:.16em}
+  .suites-head{min-height:58svh;padding:104px 20px 44px}
+  .suites-head .bg-veil{background:linear-gradient(180deg,rgba(5,36,44,.42),rgba(5,36,44,.90) 88%)}
+  .suite,.suite.flip{grid-template-columns:1fr;min-height:0}
+  .suite.flip .suite-img{order:0}
+  .suite-img{height:56svh;min-height:380px}
+  .suite-copy{padding:42px 20px 52px}
+  .suite-copy::after{font-size:10rem}
+  .demo-note{padding:18px 20px}
+  .booking .bg-veil{background:linear-gradient(180deg,rgba(5,36,44,.82),rgba(5,36,44,.72) 55%,rgba(5,36,44,.90))}
+  .rituals .bg-veil{background:linear-gradient(180deg,rgba(5,36,44,.92),rgba(7,48,58,.84))}
+  .ritual{grid-template-columns:96px 1fr;gap:16px}
+  .ritual p{grid-column:2}
+  .chapter{height:94svh;min-height:520px}
+  .chapter .content{flex-direction:column;align-items:flex-start;gap:14px}
+  .chapter .idx{font-size:2.4rem}
+  .film-progress{display:none}
+  header{padding:10px 18px}
+  header .btn-glass{padding:11px 18px;min-height:44px}
+  .logo{font-size:21px}
+  .band{bottom:104px;left:20px;right:20px}
+  .band h1,.band h2{font-size:clamp(2.55rem,12.5vw,3.6rem);max-width:10ch}
+  .band p{font-size:15px;max-width:34ch}
+  .band-final{bottom:96px}
+  .band-final .wordmark{font-size:19vw}
+  .band-final p{max-width:32ch}
+  .f-row{grid-template-columns:1fr}
+  .wa-float{right:16px;width:56px;height:56px}
+}
+@media (max-width:400px){
+  .lang-btn{padding:8px 11px}
+  header .btn-glass{padding:10px 14px;font-size:11px;letter-spacing:.08em}
+  .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .reveal,.img-reveal{opacity:1;transform:none;clip-path:none}
+  .img-reveal img{transform:none}
+  #film{height:100svh}
+}
+</style>
+</head>
+<body class="loading">
+
+<div id="splash" role="status" aria-label="Carregando">
+  <div class="splash-ring">
+    <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="track" cx="75" cy="75" r="70"/><circle class="bar" id="splashBar" cx="75" cy="75" r="70"/></svg>
+    <div class="splash-sun"><span class="dot"></span><span class="wave"></span></div>
+  </div>
+  <div class="brand">MARÉA</div>
+  <div class="sub">Resort &amp; Spa</div>
+  <div class="pct" id="splashPct">0%</div>
+</div>
+
+<header id="header">
+  <a class="logo" href="#top" aria-label="Maréa Resort e Spa">MARÉA<small>Resort &amp; Spa</small></a>
+  <nav class="main" aria-label="Principal">
+    <a href="#acomodacoes" data-i18n="nav_stay">Acomodações</a>
+    <a href="#experiencias" data-i18n="nav_exp">Experiências</a>
+    <a href="#rituais" data-i18n="nav_rituals">Rituais</a>
+  </nav>
+  <div class="head-actions">
+    <div class="lang" id="langBox">
+      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma / Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>
+        <span id="langCode">PT</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </button>
+      <div class="lang-menu" role="menu" id="langMenu">
+        <button role="menuitemradio" aria-checked="true" data-lang="pt">Português <span class="code">PT</span></button>
+        <button role="menuitemradio" aria-checked="false" data-lang="en">English <span class="code">EN</span></button>
+        <button role="menuitemradio" aria-checked="false" data-lang="es">Español <span class="code">ES</span></button>
+        <button role="menuitemradio" aria-checked="false" data-lang="fr">Français <span class="code">FR</span></button>
+        <button role="menuitemradio" aria-checked="false" data-lang="de">Deutsch <span class="code">DE</span></button>
+      </div>
+    </div>
+    <a class="btn btn-glass" href="#reserva" data-i18n="nav_book">Reservar</a>
+  </div>
+</header>
+
+<main id="top">
+<section id="film" aria-label="Filme Maréa">
+  <div class="stage">
+    <img class="poster" src="assets/img-01.webp" alt="" aria-hidden="true">
+    <canvas id="filmCanvas" aria-label="Vista aérea de hóspede flutuando em piscina turquesa, câmera se afastando conforme a rolagem"></canvas>
+    <div class="scrim"></div>
+    <div class="band" data-band="0">
+      <div class="eyebrow" data-i18n="b1_eye">Resort &amp; Spa</div>
+      <h1 data-i18n-html="b1_h">O tempo, na <em>temperatura</em> da água.</h1>
+      <p data-i18n="b1_p">Role devagar. A câmera se afasta, a piscina se abre — e o dia aprende a flutuar.</p>
+    </div>
+    <div class="band" data-band="1">
+      <div class="eyebrow" data-i18n="b2_eye">01 — Flutuar</div>
+      <h2 data-i18n-html="b2_h">Nada aqui <em>tem pressa.</em></h2>
+      <p data-i18n="b2_p">Nem o sol, nem o café, nem você. O Maréa foi desenhado para o corpo desacelerar antes de a mente perceber.</p>
+    </div>
+    <div class="band band-final" data-band="2">
+      <div class="wordmark">MARÉA</div>
+      <p data-i18n="b3_p">Resort &amp; Spa — onde o horizonte aprende o seu nome.</p>
+      <a class="btn btn-aqua" href="#reserva" data-i18n="b3_cta">Consultar disponibilidade</a>
+    </div>
+    <div class="scroll-cue" id="scrollCue"><span data-i18n="scroll">Role</span><span class="line"></span></div>
+    <div class="film-progress" aria-hidden="true"><i id="filmBar"></i></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="resort">
+  <img class="section-bg" src="assets/img-02.webp" alt="Vista aérea de villa sobre águas turquesa com piscina privativa" loading="lazy">
+  <div class="bg-veil"></div>
+  <div class="intro-copy">
+    <div class="reveal">
+      <div class="label light" data-i18n="intro_label">O resort</div>
+      <h2 class="title" data-i18n-html="intro_h">Uma ilha de calma, desenhada em <em>turquesa.</em></h2>
+    </div>
+    <div class="reveal">
+      <p class="lead" style="margin-top:0" data-i18n="intro_p">Entre palmeiras e água morna, o Maréa mistura arquitetura leve, sombra generosa e o silêncio bom de quem não precisa provar nada. Chegue, tire os sapatos — o resto a maré resolve.</p>
+    </div>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><b>42</b><span data-i18n="st1">Suítes &amp; villas</span></div>
+    <div class="stat"><b>3</b><span data-i18n="st2">Piscinas</span></div>
+    <div class="stat"><b>1</b><span data-i18n="st3">Praia privativa</span></div>
+  </div>
+</section>
+
+<!-- ACOMODAÇÕES -->
+<section class="suites" id="acomodacoes">
+  <div class="suites-head">
+    <img class="section-bg" src="assets/img-01.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="bg-veil"></div>
+    <div class="reveal">
+      <div class="label light" data-i18n="stay_label">Acomodações</div>
+      <h2 class="title" data-i18n-html="stay_h">Dormir com o mar <em>na janela.</em></h2>
+      <p class="lead" data-i18n="stay_p">Três jeitos de acordar devagar: vista aberta, varanda de sombra ou a sua própria piscina entre palmeiras.</p>
+    </div>
+  </div>
+
+  <article class="suite">
+    <figure class="img-reveal suite-img"><img src="assets/img-03.webp" alt="Suíte clara com cama king e varanda aberta para o mar turquesa" loading="lazy"></figure>
+    <div class="suite-copy" data-num="01">
+      <span class="num">Nº 01</span>
+      <h3 data-i18n="s1_name">Suíte Maréa</h3>
+      <p data-i18n="s1_p">Linho, madeira clara e a varanda como segundo quarto. O café da manhã chega sem bater na porta do seu sono.</p>
+      <div class="suite-meta"><span>68 m²</span><span data-i18n="s1_g">2 hóspedes</span><span data-i18n="s1_v">Vista mar</span></div>
+      <div class="suite-foot">
+        <div class="price"><span data-i18n="from">Diárias a partir de</span><b>R$ 890*</b></div>
+        <button class="btn btn-solid" data-book="s1_name" data-i18n="check">Consultar</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="suite flip">
+    <figure class="img-reveal suite-img"><img src="assets/img-04.webp" alt="Suíte ampla com portas de vidro, palmeiras e oceano ao fundo" loading="lazy"></figure>
+    <div class="suite-copy" data-num="02">
+      <span class="num">Nº 02</span>
+      <h3 data-i18n="s2_name">Suíte Horizonte</h3>
+      <p data-i18n="s2_p">Sala de estar, banheira voltada para o entardecer e espaço de sobra para não fazer nada — com elegância.</p>
+      <div class="suite-meta"><span>92 m²</span><span data-i18n="s2_g">3 hóspedes</span><span data-i18n="s2_v">Varanda ampla</span></div>
+      <div class="suite-foot">
+        <div class="price"><span data-i18n="from">Diárias a partir de</span><b>R$ 1.290*</b></div>
+        <button class="btn btn-solid" data-book="s2_name" data-i18n="check">Consultar</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="suite">
+    <figure class="img-reveal suite-img"><img src="assets/img-05.webp" alt="Villa entre palmeiras com piscina privativa vista de cima" loading="lazy"></figure>
+    <div class="suite-copy" data-num="03">
+      <span class="num">Nº 03</span>
+      <h3 data-i18n="s3_name">Villa das Palmeiras</h3>
+      <p data-i18n="s3_p">Piscina só sua, deck de madeira e sombra de palmeira o dia inteiro. A casa que você fingiria que é sua.</p>
+      <div class="suite-meta"><span>180 m²</span><span data-i18n="s3_g">4 hóspedes</span><span data-i18n="s3_v">Piscina privativa</span></div>
+      <div class="suite-foot">
+        <div class="price"><span data-i18n="from">Diárias a partir de</span><b>R$ 2.490*</b></div>
+        <button class="btn btn-solid" data-book="s3_name" data-i18n="check">Consultar</button>
+      </div>
+    </div>
+  </article>
+
+  <p class="demo-note" data-i18n="demo_note">* Valores ilustrativos desta demonstração fictícia — o Maréa não é um resort real.</p>
+</section>
+
+<!-- EXPERIÊNCIAS PANORÂMICAS -->
+<div id="experiencias">
+  <section class="chapter" data-parallax>
+    <div class="bg"><img src="assets/img-06.webp" alt="Piscina circular cercada por palmeiras entre o mar turquesa" loading="lazy"></div>
+    <div class="veil"></div>
+    <div class="content reveal">
+      <div>
+        <div class="label light" data-i18n="c1_label">Experiência 01</div>
+        <h3 data-i18n="c1_h">A piscina que abraça o mar</h3>
+        <p data-i18n="c1_p">Água morna, borda infinita e o horizonte fazendo o resto. É aqui que o filme da sua estadia começa.</p>
+      </div>
+      <div class="idx">01</div>
+    </div>
+  </section>
+
+  <section class="chapter" data-parallax>
+    <div class="bg"><img src="assets/img-07.webp" alt="Massagem com pedras quentes e orquídeas em spa" loading="lazy"></div>
+    <div class="veil"></div>
+    <div class="content reveal">
+      <div>
+        <div class="label light" data-i18n="c2_label">Experiência 02</div>
+        <h3 data-i18n="c2_h">Spa &amp; rituais de água</h3>
+        <p data-i18n="c2_p">Pedras quentes, óleos de coco e um silêncio que trabalha por você. Saia mais leve do que entrou.</p>
+      </div>
+      <div class="idx">02</div>
+    </div>
+  </section>
+
+  <section class="chapter" data-parallax>
+    <div class="bg"><img src="assets/img-08.webp" alt="Mesa posta em terraço ao pôr do sol sobre o mar" loading="lazy"></div>
+    <div class="veil"></div>
+    <div class="content reveal">
+      <div>
+        <div class="label light" data-i18n="c3_label">Experiência 03</div>
+        <h3 data-i18n="c3_h">A mesa ao entardecer</h3>
+        <p data-i18n="c3_p">Peixe do dia, frutas da estação e o sol descendo exatamente na frente do seu prato. Reserve a hora dourada.</p>
+      </div>
+      <div class="idx">03</div>
+    </div>
+  </section>
+
+  <section class="chapter" data-parallax>
+    <div class="bg"><img src="assets/img-09.webp" alt="Praia de areia branca e mar turquesa vista de cima, entre palmeiras" loading="lazy"></div>
+    <div class="veil"></div>
+    <div class="content reveal">
+      <div>
+        <div class="label light" data-i18n="c4_label">Experiência 04</div>
+        <h3 data-i18n="c4_h">Praia só para hóspedes</h3>
+        <p data-i18n="c4_p">Areia clara, sombra de palmeira e água que dispensa filtro. O caminho de volta é o único compromisso do dia.</p>
+      </div>
+      <div class="idx">04</div>
+    </div>
+  </section>
+</div>
+
+<!-- RITUAIS -->
+<section class="wrap rituals" id="rituais">
+  <img class="section-bg" src="assets/img-07.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="bg-veil"></div>
+  <div class="reveal">
+    <div class="label light" data-i18n="rit_label">Um dia no Maréa</div>
+    <h2 class="title" data-i18n-html="rit_h">O relógio aqui <em>é a maré.</em></h2>
+    <p class="lead" data-i18n="rit_p">Quatro rituais, nenhum obrigatório. O luxo, no Maréa, é poder faltar a todos eles.</p>
+  </div>
+  <div class="ritual-list">
+    <div class="ritual reveal"><time>06:30</time><h3 data-i18n="r1_h">Nascer do sol na piscina</h3><p data-i18n="r1_p">A água ainda espelhada, o céu mudando de cor e um café esperando na borda.</p></div>
+    <div class="ritual reveal"><time>09:00</time><h3 data-i18n="r2_h">Café sem relógio</h3><p data-i18n="r2_p">Frutas, pães quentes e tapioca feita na hora — servido até o último hóspede acordar.</p></div>
+    <div class="ritual reveal"><time>16:00</time><h3 data-i18n="r3_h">Chá, sombra &amp; spa</h3><p data-i18n="r3_p">A hora mais macia do dia: massagem, rede e o vento passando pelas palmeiras.</p></div>
+    <div class="ritual reveal"><time>18:47</time><h3 data-i18n="r4_h">Pôr do sol na mesa</h3><p data-i18n="r4_p">O terraço acende, o mar vira cobre e o jantar começa sem ninguém anunciar.</p></div>
+  </div>
+</section>
+
+<!-- RESERVA — formulário único -->
+<section class="wrap booking" id="reserva">
+  <img class="section-bg" src="assets/img-08.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="bg-veil"></div>
+  <div class="booking-grid">
+    <div class="reveal">
+      <div class="label light" data-i18n="book_label">Reserva</div>
+      <h2 class="title" data-i18n-html="book_h">Sua próxima história começa <em>na água.</em></h2>
+      <p class="lead" data-i18n="book_p">Conte as datas e quem vem com você. Respondemos pelo WhatsApp com disponibilidade e valores — sem pressa, como tudo aqui.</p>
+      <div class="contact-line">
+        <span><b>WhatsApp</b> · (31) 99122-2846</span>
+        <span data-i18n="book_contact">Atendimento todos os dias, das 8h às 20h (horário de demonstração).</span>
+      </div>
+    </div>
+
+    <form class="book reveal" id="bookForm" novalidate>
+      <div class="form-error" id="formError" role="alert"></div>
+      <div class="field">
+        <label for="fName" data-i18n="f_name">Nome</label>
+        <input id="fName" name="name" type="text" autocomplete="name" required data-i18n-ph="f_name_ph" placeholder="Seu nome">
+      </div>
+      <div class="field">
+        <label for="fContact" data-i18n="f_contact">WhatsApp ou e-mail</label>
+        <input id="fContact" name="contact" type="text" autocomplete="tel" required data-i18n-ph="f_contact_ph" placeholder="(00) 00000-0000">
+      </div>
+      <div class="f-row">
+        <div class="field">
+          <label for="fIn" data-i18n="f_in">Check-in</label>
+          <input id="fIn" name="checkin" type="date" required>
+        </div>
+        <div class="field">
+          <label for="fOut" data-i18n="f_out">Check-out</label>
+          <input id="fOut" name="checkout" type="date" required>
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="field">
+          <label for="fGuests" data-i18n="f_guests">Hóspedes</label>
+          <select id="fGuests" name="guests">
+            <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fSuite" data-i18n="f_suite">Acomodação</label>
+          <select id="fSuite" name="suite">
+            <option value="any" data-i18n="f_any">Tanto faz — me surpreenda</option>
+            <option value="s1_name" data-i18n="s1_name">Suíte Maréa</option>
+            <option value="s2_name" data-i18n="s2_name">Suíte Horizonte</option>
+            <option value="s3_name" data-i18n="s3_name">Villa das Palmeiras</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fMsg" data-i18n="f_msg">Algo que devemos saber?</label>
+        <textarea id="fMsg" name="message" data-i18n-ph="f_msg_ph" placeholder="Lua de mel, aniversário, travesseiro extra…"></textarea>
+      </div>
+      <button class="btn btn-aqua" type="submit" data-i18n="f_send">Enviar pelo WhatsApp</button>
+      <p class="book-note" data-i18n="f_note">Ao enviar, abrimos o WhatsApp com a sua solicitação pronta. Nenhum dado fica salvo nesta página.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="section-bg" src="assets/img-06.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="bg-veil"></div>
+  <div class="foot-brand">MARÉA</div>
+  <div class="foot-grid">
+    <div class="col">
+      <h4 data-i18n="foot_demo_h">Demonstração fictícia</h4>
+      <p data-i18n="foot_demo">O Maréa Resort &amp; Spa é um resort fictício, criado como demonstração de design de landing page premium. Nome, valores, rituais e imagens são ilustrativos — nenhum dado pertence a um resort real.</p>
+    </div>
+    <div class="col">
+      <h4 data-i18n="foot_contact_h">Contato de teste</h4>
+      <p>WhatsApp · <a href="https://wa.me/5531991222846" target="_blank" rel="noopener">(31) 99122-2846</a><br>
+      <span data-i18n="foot_tag">O tempo, na temperatura da água.</span></p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/5531991222846?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20Mar%C3%A9a%20(demonstra%C3%A7%C3%A3o)%20e%20quero%20consultar%20disponibilidade." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.4-3-1.4-4.7C7.6 11.6 11.4 7.8 16 7.8s8.4 3.8 8.4 8.4-3.8 8.6-8.4 8.6zm4.6-6.4c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.4-5-4.3-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.3 3.9 1 2 2.6 3.9 4.7 5.2 1.7 1.1 2.4 1.2 3.2 1 .5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+"use strict";
+var I18N = {
+pt:{nav_stay:"Acomodações",nav_exp:"Experiências",nav_rituals:"Rituais",nav_book:"Reservar",
+b1_eye:"Resort & Spa",b1_h:"O tempo, na <em>temperatura</em> da água.",b1_p:"Role devagar. A câmera se afasta, a piscina se abre — e o dia aprende a flutuar.",
+b2_eye:"01 — Flutuar",b2_h:"Nada aqui <em>tem pressa.</em>",b2_p:"Nem o sol, nem o café, nem você. O Maréa foi desenhado para o corpo desacelerar antes de a mente perceber.",
+b3_p:"Resort & Spa — onde o horizonte aprende o seu nome.",b3_cta:"Consultar disponibilidade",scroll:"Role",
+intro_label:"O resort",intro_h:"Uma ilha de calma, desenhada em <em>turquesa.</em>",intro_p:"Entre palmeiras e água morna, o Maréa mistura arquitetura leve, sombra generosa e o silêncio bom de quem não precisa provar nada. Chegue, tire os sapatos — o resto a maré resolve.",
+st1:"Suítes & villas",st2:"Piscinas",st3:"Praia privativa",
+stay_label:"Acomodações",stay_h:"Dormir com o mar <em>na janela.</em>",stay_p:"Três jeitos de acordar devagar: vista aberta, varanda de sombra ou a sua própria piscina entre palmeiras.",
+s1_name:"Suíte Maréa",s1_p:"Linho, madeira clara e a varanda como segundo quarto. O café da manhã chega sem bater na porta do seu sono.",s1_g:"2 hóspedes",s1_v:"Vista mar",
+s2_name:"Suíte Horizonte",s2_p:"Sala de estar, banheira voltada para o entardecer e espaço de sobra para não fazer nada — com elegância.",s2_g:"3 hóspedes",s2_v:"Varanda ampla",
+s3_name:"Villa das Palmeiras",s3_p:"Piscina só sua, deck de madeira e sombra de palmeira o dia inteiro. A casa que você fingiria que é sua.",s3_g:"4 hóspedes",s3_v:"Piscina privativa",
+from:"Diárias a partir de",check:"Consultar",demo_note:"* Valores ilustrativos desta demonstração fictícia — o Maréa não é um resort real.",
+c1_label:"Experiência 01",c1_h:"A piscina que abraça o mar",c1_p:"Água morna, borda infinita e o horizonte fazendo o resto. É aqui que o filme da sua estadia começa.",
+c2_label:"Experiência 02",c2_h:"Spa & rituais de água",c2_p:"Pedras quentes, óleos de coco e um silêncio que trabalha por você. Saia mais leve do que entrou.",
+c3_label:"Experiência 03",c3_h:"A mesa ao entardecer",c3_p:"Peixe do dia, frutas da estação e o sol descendo exatamente na frente do seu prato. Reserve a hora dourada.",
+c4_label:"Experiência 04",c4_h:"Praia só para hóspedes",c4_p:"Areia clara, sombra de palmeira e água que dispensa filtro. O caminho de volta é o único compromisso do dia.",
+rit_label:"Um dia no Maréa",rit_h:"O relógio aqui <em>é a maré.</em>",rit_p:"Quatro rituais, nenhum obrigatório. O luxo, no Maréa, é poder faltar a todos eles.",
+r1_h:"Nascer do sol na piscina",r1_p:"A água ainda espelhada, o céu mudando de cor e um café esperando na borda.",
+r2_h:"Café sem relógio",r2_p:"Frutas, pães quentes e tapioca feita na hora — servido até o último hóspede acordar.",
+r3_h:"Chá, sombra & spa",r3_p:"A hora mais macia do dia: massagem, rede e o vento passando pelas palmeiras.",
+r4_h:"Pôr do sol na mesa",r4_p:"O terraço acende, o mar vira cobre e o jantar começa sem ninguém anunciar.",
+book_label:"Reserva",book_h:"Sua próxima história começa <em>na água.</em>",book_p:"Conte as datas e quem vem com você. Respondemos pelo WhatsApp com disponibilidade e valores — sem pressa, como tudo aqui.",
+book_contact:"Atendimento todos os dias, das 8h às 20h (horário de demonstração).",
+f_name:"Nome",f_name_ph:"Seu nome",f_contact:"WhatsApp ou e-mail",f_contact_ph:"(00) 00000-0000",f_in:"Check-in",f_out:"Check-out",f_guests:"Hóspedes",f_suite:"Acomodação",f_any:"Tanto faz — me surpreenda",
+f_msg:"Algo que devemos saber?",f_msg_ph:"Lua de mel, aniversário, travesseiro extra…",f_send:"Enviar pelo WhatsApp",
+f_note:"Ao enviar, abrimos o WhatsApp com a sua solicitação pronta. Nenhum dado fica salvo nesta página.",
+foot_demo_h:"Demonstração fictícia",foot_demo:"O Maréa Resort & Spa é um resort fictício, criado como demonstração de design de landing page premium. Nome, valores, rituais e imagens são ilustrativos — nenhum dado pertence a um resort real.",
+foot_contact_h:"Contato de teste",foot_tag:"O tempo, na temperatura da água.",
+err_fill:"Preencha nome, contato e as datas para consultarmos a disponibilidade.",err_dates:"O check-out precisa ser depois do check-in. Ajuste as datas e tente de novo.",
+wa_hello:"Olá! Vim pela página do Maréa (demonstração) e quero consultar disponibilidade.",nights:"noites"},
+en:{nav_stay:"Stay",nav_exp:"Experiences",nav_rituals:"Rituals",nav_book:"Book",
+b1_eye:"Resort & Spa",b1_h:"Time, at the <em>temperature</em> of water.",b1_p:"Scroll slowly. The camera pulls back, the pool opens up — and the day learns to float.",
+b2_eye:"01 — Float",b2_h:"Nothing here <em>is in a hurry.</em>",b2_p:"Not the sun, not the coffee, not you. Maréa was designed for the body to slow down before the mind notices.",
+b3_p:"Resort & Spa — where the horizon learns your name.",b3_cta:"Check availability",scroll:"Scroll",
+intro_label:"The resort",intro_h:"An island of calm, drawn in <em>turquoise.</em>",intro_p:"Between palm trees and warm water, Maréa blends light architecture, generous shade and the good silence of a place with nothing to prove. Arrive, take your shoes off — the tide handles the rest.",
+st1:"Suites & villas",st2:"Pools",st3:"Private beach",
+stay_label:"Stay",stay_h:"Sleep with the sea <em>in your window.</em>",stay_p:"Three ways to wake up slowly: an open view, a shaded balcony, or your own pool among the palms.",
+s1_name:"Maréa Suite",s1_p:"Linen, pale wood and a balcony that works as a second room. Breakfast arrives without knocking on your sleep.",s1_g:"2 guests",s1_v:"Sea view",
+s2_name:"Horizon Suite",s2_p:"A living room, a bathtub facing the sunset and room to spare for doing nothing — elegantly.",s2_g:"3 guests",s2_v:"Wide balcony",
+s3_name:"Palm Villa",s3_p:"Your own pool, a wooden deck and palm shade all day long. The house you would pretend is yours.",s3_g:"4 guests",s3_v:"Private pool",
+from:"Nightly rates from",check:"Check",demo_note:"* Illustrative rates for this fictional demo — Maréa is not a real resort.",
+c1_label:"Experience 01",c1_h:"The pool that embraces the sea",c1_p:"Warm water, an infinity edge and the horizon doing the rest. This is where the film of your stay begins.",
+c2_label:"Experience 02",c2_h:"Spa & water rituals",c2_p:"Hot stones, coconut oils and a silence that works for you. Leave lighter than you arrived.",
+c3_label:"Experience 03",c3_h:"The table at dusk",c3_p:"Catch of the day, seasonal fruit and the sun setting right in front of your plate. Book the golden hour.",
+c4_label:"Experience 04",c4_h:"A beach for guests only",c4_p:"Pale sand, palm shade and water that needs no filter. The walk back is the day's only appointment.",
+rit_label:"A day at Maréa",rit_h:"The clock here <em>is the tide.</em>",rit_p:"Four rituals, none of them mandatory. Luxury, at Maréa, is being free to skip them all.",
+r1_h:"Sunrise in the pool",r1_p:"The water still mirror-smooth, the sky changing colour and coffee waiting at the edge.",
+r2_h:"Breakfast without a clock",r2_p:"Fruit, warm breads and tapioca made to order — served until the last guest wakes up.",
+r3_h:"Tea, shade & spa",r3_p:"The softest hour of the day: a massage, a hammock and wind moving through the palms.",
+r4_h:"Sunset at the table",r4_p:"The terrace lights up, the sea turns to copper and dinner begins with no announcement.",
+book_label:"Booking",book_h:"Your next story begins <em>in the water.</em>",book_p:"Tell us your dates and who is coming with you. We reply on WhatsApp with availability and rates — unhurried, like everything here.",
+book_contact:"Every day, 8am to 8pm (demo hours).",
+f_name:"Name",f_name_ph:"Your name",f_contact:"WhatsApp or email",f_contact_ph:"+1 000 000 0000",f_in:"Check-in",f_out:"Check-out",f_guests:"Guests",f_suite:"Accommodation",f_any:"Any — surprise me",
+f_msg:"Anything we should know?",f_msg_ph:"Honeymoon, birthday, an extra pillow…",f_send:"Send via WhatsApp",
+f_note:"Sending opens WhatsApp with your request ready to go. Nothing is stored on this page.",
+foot_demo_h:"Fictional demo",foot_demo:"Maréa Resort & Spa is a fictional resort, created as a premium landing-page design demo. Name, rates, rituals and images are illustrative — nothing belongs to a real resort.",
+foot_contact_h:"Test contact",foot_tag:"Time, at the temperature of water.",
+err_fill:"Please fill in your name, contact and dates so we can check availability.",err_dates:"Check-out must be after check-in. Adjust the dates and try again.",
+wa_hello:"Hello! I came from the Maréa page (demo) and would like to check availability.",nights:"nights"},
+es:{nav_stay:"Alojamiento",nav_exp:"Experiencias",nav_rituals:"Rituales",nav_book:"Reservar",
+b1_eye:"Resort & Spa",b1_h:"El tiempo, a la <em>temperatura</em> del agua.",b1_p:"Desliza despacio. La cámara se aleja, la piscina se abre — y el día aprende a flotar.",
+b2_eye:"01 — Flotar",b2_h:"Nada aquí <em>tiene prisa.</em>",b2_p:"Ni el sol, ni el café, ni tú. Maréa fue diseñado para que el cuerpo desacelere antes de que la mente lo note.",
+b3_p:"Resort & Spa — donde el horizonte aprende tu nombre.",b3_cta:"Consultar disponibilidad",scroll:"Desliza",
+intro_label:"El resort",intro_h:"Una isla de calma, dibujada en <em>turquesa.</em>",intro_p:"Entre palmeras y agua tibia, Maréa mezcla arquitectura ligera, sombra generosa y el buen silencio de quien no necesita probar nada. Llega, quítate los zapatos — el resto lo resuelve la marea.",
+st1:"Suites y villas",st2:"Piscinas",st3:"Playa privada",
+stay_label:"Alojamiento",stay_h:"Dormir con el mar <em>en la ventana.</em>",stay_p:"Tres formas de despertar despacio: vista abierta, balcón con sombra o tu propia piscina entre palmeras.",
+s1_name:"Suite Maréa",s1_p:"Lino, madera clara y el balcón como segunda habitación. El desayuno llega sin tocar la puerta de tu sueño.",s1_g:"2 huéspedes",s1_v:"Vista al mar",
+s2_name:"Suite Horizonte",s2_p:"Sala de estar, bañera frente al atardecer y espacio de sobra para no hacer nada — con elegancia.",s2_g:"3 huéspedes",s2_v:"Balcón amplio",
+s3_name:"Villa de las Palmeras",s3_p:"Piscina solo para ti, deck de madera y sombra de palmera todo el día. La casa que fingirías que es tuya.",s3_g:"4 huéspedes",s3_v:"Piscina privada",
+from:"Tarifas desde",check:"Consultar",demo_note:"* Tarifas ilustrativas de esta demostración ficticia — Maréa no es un resort real.",
+c1_label:"Experiencia 01",c1_h:"La piscina que abraza el mar",c1_p:"Agua tibia, borde infinito y el horizonte haciendo el resto. Aquí empieza la película de tu estadía.",
+c2_label:"Experiencia 02",c2_h:"Spa y rituales de agua",c2_p:"Piedras calientes, aceites de coco y un silencio que trabaja por ti. Sal más ligero de lo que entraste.",
+c3_label:"Experiencia 03",c3_h:"La mesa al atardecer",c3_p:"Pescado del día, frutas de estación y el sol bajando justo frente a tu plato. Reserva la hora dorada.",
+c4_label:"Experiencia 04",c4_h:"Playa solo para huéspedes",c4_p:"Arena clara, sombra de palmera y agua que no necesita filtro. El camino de vuelta es el único compromiso del día.",
+rit_label:"Un día en Maréa",rit_h:"El reloj aquí <em>es la marea.</em>",rit_p:"Cuatro rituales, ninguno obligatorio. El lujo, en Maréa, es poder faltar a todos.",
+r1_h:"Amanecer en la piscina",r1_p:"El agua aún como espejo, el cielo cambiando de color y un café esperando en el borde.",
+r2_h:"Desayuno sin reloj",r2_p:"Frutas, panes calientes y tapioca hecha al momento — servido hasta que despierte el último huésped.",
+r3_h:"Té, sombra y spa",r3_p:"La hora más suave del día: masaje, hamaca y el viento pasando entre las palmeras.",
+r4_h:"Atardecer en la mesa",r4_p:"La terraza se enciende, el mar se vuelve cobre y la cena empieza sin que nadie lo anuncie.",
+book_label:"Reserva",book_h:"Tu próxima historia empieza <em>en el agua.</em>",book_p:"Cuéntanos las fechas y quién viene contigo. Respondemos por WhatsApp con disponibilidad y tarifas — sin prisa, como todo aquí.",
+book_contact:"Todos los días, de 8h a 20h (horario de demostración).",
+f_name:"Nombre",f_name_ph:"Tu nombre",f_contact:"WhatsApp o correo",f_contact_ph:"+34 000 000 000",f_in:"Entrada",f_out:"Salida",f_guests:"Huéspedes",f_suite:"Alojamiento",f_any:"Cualquiera — sorpréndeme",
+f_msg:"¿Algo que debamos saber?",f_msg_ph:"Luna de miel, cumpleaños, una almohada extra…",f_send:"Enviar por WhatsApp",
+f_note:"Al enviar, abrimos WhatsApp con tu solicitud lista. Ningún dato queda guardado en esta página.",
+foot_demo_h:"Demostración ficticia",foot_demo:"Maréa Resort & Spa es un resort ficticio, creado como demostración de diseño de landing page premium. Nombre, tarifas, rituales e imágenes son ilustrativos — ningún dato pertenece a un resort real.",
+foot_contact_h:"Contacto de prueba",foot_tag:"El tiempo, a la temperatura del agua.",
+err_fill:"Completa nombre, contacto y fechas para consultar la disponibilidad.",err_dates:"La salida debe ser después de la entrada. Ajusta las fechas e inténtalo de nuevo.",
+wa_hello:"¡Hola! Vengo de la página de Maréa (demostración) y quiero consultar disponibilidad.",nights:"noches"},
+fr:{nav_stay:"Hébergement",nav_exp:"Expériences",nav_rituals:"Rituels",nav_book:"Réserver",
+b1_eye:"Resort & Spa",b1_h:"Le temps, à la <em>température</em> de l'eau.",b1_p:"Faites défiler lentement. La caméra recule, la piscine s'ouvre — et le jour apprend à flotter.",
+b2_eye:"01 — Flotter",b2_h:"Rien ici <em>n'est pressé.</em>",b2_p:"Ni le soleil, ni le café, ni vous. Maréa a été pensé pour que le corps ralentisse avant que l'esprit s'en aperçoive.",
+b3_p:"Resort & Spa — là où l'horizon apprend votre nom.",b3_cta:"Voir les disponibilités",scroll:"Défiler",
+intro_label:"Le resort",intro_h:"Une île de calme, dessinée en <em>turquoise.</em>",intro_p:"Entre palmiers et eau tiède, Maréa mêle architecture légère, ombre généreuse et le bon silence de ceux qui n'ont rien à prouver. Arrivez, enlevez vos chaussures — la marée s'occupe du reste.",
+st1:"Suites & villas",st2:"Piscines",st3:"Plage privée",
+stay_label:"Hébergement",stay_h:"Dormir avec la mer <em>à la fenêtre.</em>",stay_p:"Trois façons de se réveiller lentement : vue ouverte, balcon ombragé ou votre propre piscine parmi les palmiers.",
+s1_name:"Suite Maréa",s1_p:"Lin, bois clair et le balcon comme deuxième chambre. Le petit-déjeuner arrive sans frapper à la porte de votre sommeil.",s1_g:"2 voyageurs",s1_v:"Vue mer",
+s2_name:"Suite Horizon",s2_p:"Un salon, une baignoire face au coucher de soleil et de l'espace à revendre pour ne rien faire — avec élégance.",s2_g:"3 voyageurs",s2_v:"Grand balcon",
+s3_name:"Villa des Palmiers",s3_p:"Votre piscine rien qu'à vous, une terrasse en bois et l'ombre des palmiers toute la journée. La maison que vous feriez semblant d'habiter.",s3_g:"4 voyageurs",s3_v:"Piscine privée",
+from:"Nuits à partir de",check:"Consulter",demo_note:"* Tarifs illustratifs de cette démo fictive — Maréa n'est pas un vrai resort.",
+c1_label:"Expérience 01",c1_h:"La piscine qui épouse la mer",c1_p:"Eau tiède, bord à débordement et l'horizon qui fait le reste. C'est ici que commence le film de votre séjour.",
+c2_label:"Expérience 02",c2_h:"Spa & rituels d'eau",c2_p:"Pierres chaudes, huiles de coco et un silence qui travaille pour vous. Repartez plus léger qu'à l'arrivée.",
+c3_label:"Expérience 03",c3_h:"La table au crépuscule",c3_p:"Poisson du jour, fruits de saison et le soleil qui descend juste devant votre assiette. Réservez l'heure dorée.",
+c4_label:"Expérience 04",c4_h:"Une plage pour les hôtes",c4_p:"Sable clair, ombre de palmier et une eau qui se passe de filtre. Le chemin du retour est le seul rendez-vous du jour.",
+rit_label:"Une journée à Maréa",rit_h:"L'horloge ici, <em>c'est la marée.</em>",rit_p:"Quatre rituels, aucun obligatoire. Le luxe, à Maréa, c'est de pouvoir tous les manquer.",
+r1_h:"Lever du soleil dans la piscine",r1_p:"L'eau encore en miroir, le ciel qui change de couleur et un café qui attend au bord.",
+r2_h:"Petit-déjeuner sans horloge",r2_p:"Fruits, pains chauds et tapioca minute — servi jusqu'au réveil du dernier hôte.",
+r3_h:"Thé, ombre & spa",r3_p:"L'heure la plus douce du jour : massage, hamac et le vent dans les palmiers.",
+r4_h:"Coucher de soleil à table",r4_p:"La terrasse s'illumine, la mer devient cuivre et le dîner commence sans annonce.",
+book_label:"Réservation",book_h:"Votre prochaine histoire commence <em>dans l'eau.</em>",book_p:"Dites-nous vos dates et qui vous accompagne. Nous répondons sur WhatsApp avec disponibilités et tarifs — sans hâte, comme tout ici.",
+book_contact:"Tous les jours, de 8h à 20h (horaires de démo).",
+f_name:"Nom",f_name_ph:"Votre nom",f_contact:"WhatsApp ou e-mail",f_contact_ph:"+33 0 00 00 00 00",f_in:"Arrivée",f_out:"Départ",f_guests:"Voyageurs",f_suite:"Hébergement",f_any:"Peu importe — surprenez-moi",
+f_msg:"Quelque chose à savoir ?",f_msg_ph:"Lune de miel, anniversaire, un oreiller en plus…",f_send:"Envoyer via WhatsApp",
+f_note:"L'envoi ouvre WhatsApp avec votre demande prête. Aucune donnée n'est conservée sur cette page.",
+foot_demo_h:"Démo fictive",foot_demo:"Maréa Resort & Spa est un resort fictif, créé comme démo de design de landing page premium. Nom, tarifs, rituels et images sont illustratifs — rien n'appartient à un vrai resort.",
+foot_contact_h:"Contact de test",foot_tag:"Le temps, à la température de l'eau.",
+err_fill:"Renseignez nom, contact et dates pour vérifier les disponibilités.",err_dates:"Le départ doit suivre l'arrivée. Ajustez les dates et réessayez.",
+wa_hello:"Bonjour ! Je viens de la page Maréa (démo) et je souhaite vérifier les disponibilités.",nights:"nuits"},
+de:{nav_stay:"Unterkunft",nav_exp:"Erlebnisse",nav_rituals:"Rituale",nav_book:"Buchen",
+b1_eye:"Resort & Spa",b1_h:"Zeit, in der <em>Temperatur</em> des Wassers.",b1_p:"Scrollen Sie langsam. Die Kamera zieht sich zurück, der Pool öffnet sich — und der Tag lernt zu schweben.",
+b2_eye:"01 — Schweben",b2_h:"Nichts hier <em>hat es eilig.</em>",b2_p:"Nicht die Sonne, nicht der Kaffee, nicht Sie. Maréa wurde entworfen, damit der Körper langsamer wird, bevor der Geist es merkt.",
+b3_p:"Resort & Spa — wo der Horizont Ihren Namen lernt.",b3_cta:"Verfügbarkeit prüfen",scroll:"Scrollen",
+intro_label:"Das Resort",intro_h:"Eine Insel der Ruhe, gezeichnet in <em>Türkis.</em>",intro_p:"Zwischen Palmen und warmem Wasser verbindet Maréa leichte Architektur, großzügigen Schatten und die gute Stille eines Ortes, der nichts beweisen muss. Ankommen, Schuhe aus — den Rest erledigt die Flut.",
+st1:"Suiten & Villen",st2:"Pools",st3:"Privatstrand",
+stay_label:"Unterkunft",stay_h:"Schlafen mit dem Meer <em>im Fenster.</em>",stay_p:"Drei Arten, langsam aufzuwachen: offene Aussicht, schattiger Balkon oder Ihr eigener Pool zwischen Palmen.",
+s1_name:"Suite Maréa",s1_p:"Leinen, helles Holz und der Balkon als zweites Zimmer. Das Frühstück kommt, ohne an die Tür Ihres Schlafs zu klopfen.",s1_g:"2 Gäste",s1_v:"Meerblick",
+s2_name:"Suite Horizont",s2_p:"Wohnzimmer, Badewanne zum Sonnenuntergang und Platz im Überfluss, um nichts zu tun — mit Eleganz.",s2_g:"3 Gäste",s2_v:"Großer Balkon",
+s3_name:"Palmenvilla",s3_p:"Ihr eigener Pool, Holzdeck und Palmenschatten den ganzen Tag. Das Haus, das Sie so tun würden, als wäre es Ihres.",s3_g:"4 Gäste",s3_v:"Privater Pool",
+from:"Übernachtungen ab",check:"Prüfen",demo_note:"* Illustrative Preise dieser fiktiven Demo — Maréa ist kein echtes Resort.",
+c1_label:"Erlebnis 01",c1_h:"Der Pool, der das Meer umarmt",c1_p:"Warmes Wasser, Infinity-Kante und der Horizont erledigt den Rest. Hier beginnt der Film Ihres Aufenthalts.",
+c2_label:"Erlebnis 02",c2_h:"Spa & Wasserrituale",c2_p:"Heiße Steine, Kokosöle und eine Stille, die für Sie arbeitet. Gehen Sie leichter, als Sie kamen.",
+c3_label:"Erlebnis 03",c3_h:"Der Tisch in der Dämmerung",c3_p:"Fisch des Tages, Früchte der Saison und die Sonne sinkt genau vor Ihrem Teller. Reservieren Sie die goldene Stunde.",
+c4_label:"Erlebnis 04",c4_h:"Ein Strand nur für Gäste",c4_p:"Heller Sand, Palmenschatten und Wasser, das keinen Filter braucht. Der Rückweg ist der einzige Termin des Tages.",
+rit_label:"Ein Tag im Maréa",rit_h:"Die Uhr hier <em>ist die Flut.</em>",rit_p:"Vier Rituale, keines Pflicht. Luxus ist im Maréa, alle verpassen zu dürfen.",
+r1_h:"Sonnenaufgang im Pool",r1_p:"Das Wasser noch spiegelglatt, der Himmel wechselt die Farbe und ein Kaffee wartet am Rand.",
+r2_h:"Frühstück ohne Uhr",r2_p:"Obst, warme Brote und frische Tapioca — serviert, bis der letzte Gast aufwacht.",
+r3_h:"Tee, Schatten & Spa",r3_p:"Die weichste Stunde des Tages: Massage, Hängematte und Wind in den Palmen.",
+r4_h:"Sonnenuntergang am Tisch",r4_p:"Die Terrasse leuchtet auf, das Meer wird Kupfer und das Dinner beginnt ohne Ankündigung.",
+book_label:"Buchung",book_h:"Ihre nächste Geschichte beginnt <em>im Wasser.</em>",book_p:"Nennen Sie uns Ihre Daten und wer mitkommt. Wir antworten per WhatsApp mit Verfügbarkeit und Preisen — ohne Eile, wie alles hier.",
+book_contact:"Täglich von 8 bis 20 Uhr (Demo-Zeiten).",
+f_name:"Name",f_name_ph:"Ihr Name",f_contact:"WhatsApp oder E-Mail",f_contact_ph:"+49 000 0000000",f_in:"Check-in",f_out:"Check-out",f_guests:"Gäste",f_suite:"Unterkunft",f_any:"Egal — überraschen Sie mich",
+f_msg:"Etwas, das wir wissen sollten?",f_msg_ph:"Flitterwochen, Geburtstag, ein extra Kissen…",f_send:"Per WhatsApp senden",
+f_note:"Beim Senden öffnet sich WhatsApp mit Ihrer fertigen Anfrage. Auf dieser Seite wird nichts gespeichert.",
+foot_demo_h:"Fiktive Demo",foot_demo:"Maréa Resort & Spa ist ein fiktives Resort, erstellt als Design-Demo einer Premium-Landingpage. Name, Preise, Rituale und Bilder sind illustrativ — nichts gehört zu einem echten Resort.",
+foot_contact_h:"Testkontakt",foot_tag:"Zeit, in der Temperatur des Wassers.",
+err_fill:"Bitte Name, Kontakt und Daten ausfüllen, damit wir die Verfügbarkeit prüfen können.",err_dates:"Der Check-out muss nach dem Check-in liegen. Daten anpassen und erneut versuchen.",
+wa_hello:"Hallo! Ich komme von der Maréa-Seite (Demo) und möchte die Verfügbarkeit prüfen.",nights:"Nächte"}
+};
+var lang = "pt";
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.pt[k] || k; }
+function applyLang(next){
+  lang = next;
+  document.documentElement.lang = {pt:"pt-BR",en:"en",es:"es",fr:"fr",de:"de"}[next];
+  document.getElementById("langCode").textContent = next.toUpperCase();
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+  document.querySelectorAll("#langMenu button").forEach(function(b){
+    b.setAttribute("aria-checked", b.getAttribute("data-lang") === next ? "true" : "false");
+  });
+}
+var langBox = document.getElementById("langBox"), langBtn = document.getElementById("langBtn");
+langBtn.addEventListener("click", function(e){
+  e.stopPropagation();
+  var open = langBox.classList.toggle("open");
+  langBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.getElementById("langMenu").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-lang]"); if(!b) return;
+  applyLang(b.getAttribute("data-lang"));
+  langBox.classList.remove("open"); langBtn.setAttribute("aria-expanded","false");
+});
+document.addEventListener("click", function(e){
+  if(!langBox.contains(e.target)){ langBox.classList.remove("open"); langBtn.setAttribute("aria-expanded","false"); }
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){ langBox.classList.remove("open"); langBtn.setAttribute("aria-expanded","false"); }
+});
+
+/* ---------- FILM ENGINE ---------- */
+var TOTAL = 96;
+var film = document.getElementById("film"), canvas = document.getElementById("filmCanvas"), ctx = canvas.getContext("2d");
+var bands = Array.prototype.slice.call(document.querySelectorAll(".band"));
+var filmBar = document.getElementById("filmBar"), scrollCue = document.getElementById("scrollCue");
+var header = document.getElementById("header"), waFloat = document.getElementById("waFloat");
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var sprites = [], target = 0, current = 0, raf = null, loadedCount = 0;
+/* filme em 4 sprite sheets 5x5 (quadros 1024x576): sprite-1 = 1-25,
+   sprite-2 = 26-50, sprite-3 = 51-75, sprite-4 = 76-96 (células 22-25 vazias) */
+var COLS = 5, PER = 25, SPRITES = 4, FW = 1024, FH = 576;
+
+function spriteSrc(s){ return "assets/filme/sprite-" + (s + 1) + ".webp"; }
+function frameLoaded(i){
+  var img = sprites[Math.floor(i / PER)];
+  return !!(img && img.naturalWidth);
+}
+function nearestLoaded(i){
+  if(frameLoaded(i)) return i;
+  for(var d = 1; d < TOTAL; d++){
+    if(i - d >= 0 && frameLoaded(i - d)) return i - d;
+    if(i + d < TOTAL && frameLoaded(i + d)) return i + d;
+  }
+  return -1;
+}
+/* A hóspede desliza da esquerda (x≈0.27) para a direita (x≈0.78) conforme a
+   câmera afasta: o recorte cover acompanha o sujeito no retrato mobile. */
+function coverRect(p){
+  var s = Math.max(canvas.width / FW, canvas.height / FH);
+  var w = FW * s, h = FH * s;
+  /* centro da hóspede no quadro: x≈0.49 no início → 0.74 no fim */
+  var sx = 0.49 + 0.25 * p;
+  var vf = Math.min(1, (canvas.width / canvas.height) / (FW / FH));
+  var focal = vf >= 1 ? 0.5 : Math.min(1, Math.max(0, (sx - vf / 2) / (1 - vf)));
+  return [(canvas.width - w) * focal, (canvas.height - h) * 0.5, w, h];
+}
+function drawFrame(i, p){
+  var img = sprites[Math.floor(i / PER)], cell = i % PER;
+  var sx = (cell % COLS) * FW, sy = Math.floor(cell / COLS) * FH;
+  var r = coverRect(p);
+  /* recuo de 1px na fonte evita sangrar a célula vizinha ao escalar */
+  ctx.drawImage(img, sx + 1, sy + 1, FW - 2, FH - 2, r[0], r[1], r[2], r[3]);
+}
+function draw(snap){
+  if(!canvas.width) return;
+  if(snap) current = target; else current += (target - current) * 0.085;
+  var p = current / (TOTAL - 1);
+  var i = Math.min(TOTAL - 2, Math.floor(current)), f = current - i;
+  var a = nearestLoaded(i), b = nearestLoaded(i + 1);
+  if(a >= 0){
+    ctx.globalAlpha = 1;
+    drawFrame(a, p);
+    if(b >= 0 && b !== a && f > 0.01){
+      ctx.globalAlpha = f;
+      drawFrame(b, p);
+      ctx.globalAlpha = 1;
+    }
+  }
+  raf = Math.abs(target - current) > 0.002 ? requestAnimationFrame(function(){ draw(false); }) : null;
+}
+function bandOpacity(p, a, b, c, d){
+  if(p < a || p > d) return 0;
+  if(p < b) return (p - a) / (b - a);
+  if(p > c) return 1 - (p - c) / (d - c);
+  return 1;
+}
+function onScroll(){
+  var r = film.getBoundingClientRect();
+  var denom = Math.max(1, r.height - window.innerHeight);
+  var p = Math.min(1, Math.max(0, -r.top / denom));
+  target = reduced ? TOTAL - 1 : p * (TOTAL - 1);
+  if(raf === null) raf = requestAnimationFrame(function(){ draw(false); });
+  var ops = reduced ? [0, 0, 1] : [
+    bandOpacity(p, -0.05, 0.02, 0.22, 0.33),
+    bandOpacity(p, 0.38, 0.47, 0.60, 0.69),
+    bandOpacity(p, 0.74, 0.84, 1.01, 1.02)
+  ];
+  bands.forEach(function(band, i){
+    band.style.opacity = ops[i].toFixed(3);
+    band.style.display = ops[i] > 0.02 ? "" : "none";
+    band.style.transform = "translateY(" + ((1 - ops[i]) * 26).toFixed(1) + "px)";
+    band.classList.toggle("live", ops[i] > 0.6);
+  });
+  filmBar.style.height = (p * 100).toFixed(1) + "%";
+  scrollCue.style.opacity = p > 0.04 ? "0" : "1";
+  header.classList.toggle("scrolled", window.scrollY > window.innerHeight * 0.92 && r.bottom < window.innerHeight * 1.4);
+  parallax();
+}
+function resize(){
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  canvas.width = Math.round(canvas.clientWidth * dpr);
+  canvas.height = Math.round(canvas.clientHeight * dpr);
+  draw(true);
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", resize);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) draw(true); });
+
+/* parallax suave dos capítulos panorâmicos */
+var chapters = Array.prototype.slice.call(document.querySelectorAll("[data-parallax] .bg"));
+function parallax(){
+  if(reduced) return;
+  chapters.forEach(function(bg){
+    var r = bg.parentElement.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > window.innerHeight) return;
+    var prog = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+    bg.style.transform = "translateY(" + ((prog - 0.5) * 7).toFixed(2) + "%)";
+  });
+}
+
+/* ---------- SPLASH + PRELOAD REAL ---------- */
+var splash = document.getElementById("splash"), splashBar = document.getElementById("splashBar"), splashPct = document.getElementById("splashPct");
+var splashStart = Date.now(), splashDone = false;
+function finishSplash(){
+  if(splashDone) return; splashDone = true;
+  var wait = Math.max(0, 950 - (Date.now() - splashStart));
+  setTimeout(function(){
+    splash.classList.add("done");
+    document.body.classList.remove("loading");
+    waFloat.classList.add("show");
+    resize(); onScroll();
+    setTimeout(function(){ splash.remove(); }, 1000);
+  }, wait);
+}
+setTimeout(finishSplash, 7000); /* failsafe: nunca trava */
+sprites = Array.from({ length: SPRITES }, function(_, s){
+  var img = new Image();
+  img.onload = img.onerror = function(){
+    loadedCount++;
+    var pct = Math.round(loadedCount / SPRITES * 100);
+    splashPct.textContent = pct + "%";
+    splashBar.style.strokeDashoffset = String(440 * (1 - loadedCount / SPRITES));
+    if(loadedCount === SPRITES) finishSplash();
+    else if(loadedCount === 1){ resize(); }
+  };
+  img.src = spriteSrc(s);
+  return img;
+});
+resize(); onScroll();
+
+/* ---------- REVEALS ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+  });
+}, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
+document.querySelectorAll(".reveal, .img-reveal").forEach(function(el){ io.observe(el); });
+if(reduced) document.querySelectorAll(".reveal, .img-reveal").forEach(function(el){ el.classList.add("in"); });
+
+/* ---------- RESERVA ---------- */
+document.querySelectorAll("[data-book]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.getElementById("fSuite").value = btn.getAttribute("data-book");
+    document.getElementById("reserva").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  });
+});
+var today = new Date(); today.setHours(0,0,0,0);
+function iso(d){ return d.toISOString().slice(0,10); }
+var fIn = document.getElementById("fIn"), fOut = document.getElementById("fOut");
+fIn.min = iso(today);
+fIn.addEventListener("change", function(){
+  if(!fIn.value) return;
+  var d = new Date(fIn.value + "T12:00:00"); d.setDate(d.getDate() + 1);
+  fOut.min = iso(d);
+  if(!fOut.value || fOut.value <= fIn.value) fOut.value = iso(d);
+});
+document.getElementById("bookForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var err = document.getElementById("formError");
+  var name = document.getElementById("fName").value.trim();
+  var contact = document.getElementById("fContact").value.trim();
+  var guests = document.getElementById("fGuests").value;
+  var suiteVal = document.getElementById("fSuite").value;
+  var msg = document.getElementById("fMsg").value.trim();
+  function fail(text){ err.textContent = text; err.classList.add("show"); err.scrollIntoView({behavior:"smooth", block:"center"}); }
+  if(!name || !contact || !fIn.value || !fOut.value) return fail(t("err_fill"));
+  if(fOut.value <= fIn.value) return fail(t("err_dates"));
+  err.classList.remove("show");
+  var nights = Math.round((new Date(fOut.value) - new Date(fIn.value)) / 86400000);
+  var suiteName = suiteVal === "any" ? t("f_any") : t(suiteVal);
+  var lines = [
+    t("wa_hello"), "",
+    t("f_name") + ": " + name,
+    t("f_contact") + ": " + contact,
+    t("f_in") + ": " + fIn.value,
+    t("f_out") + ": " + fOut.value + " (" + nights + " " + t("nights") + ")",
+    t("f_guests") + ": " + guests,
+    t("f_suite") + ": " + suiteName
+  ];
+  if(msg) lines.push(t("f_msg") + " " + msg);
+  window.open("https://wa.me/5531991222846?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
